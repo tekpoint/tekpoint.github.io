@@ -35,7 +35,7 @@ h2{font-size:clamp(1.9rem,4.2vw,3rem)}
 .btn.claro:hover{background:var(--gris)}
 :focus-visible{outline:2px solid var(--acento);outline-offset:3px}
 
-header.barra{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+header.barra{position:sticky;top:0;z-index:30;background:rgba(245,245,247,.96);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid #D2D2D7;box-shadow:0 1px 10px rgba(0,0,0,.05)}
 header.barra .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
 .logo img{height:34px;width:auto}
 .der{display:flex;align-items:center;gap:18px;font-size:.92rem}
@@ -46,7 +46,7 @@ header.barra .wrap{display:flex;align-items:center;justify-content:space-between
 .hero{padding:64px 0 28px;text-align:center}
 .hero .lead{margin-inline:auto}
 .controles{display:grid;gap:18px;justify-items:center;margin-top:34px}
-.tabs{display:flex;gap:6px;padding:6px;background:var(--gris);border-radius:999px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:6px;background:var(--gris);border-radius:28px;max-width:100%}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;font:inherit;font-size:.95rem;font-weight:500;color:var(--texto);cursor:pointer;white-space:nowrap}
 .tabs button[aria-selected="true"]{background:var(--tinta);color:#fff}
@@ -178,6 +178,7 @@ body.imagen thead th{position:static}
  .extras .fila{grid-template-columns:1fr}
  .faq{grid-template-columns:1fr;gap:10px}
  .der a.volver{display:none}
+ .tabs button{flex:1 1 auto;justify-content:center;padding:0 14px}
 }
 @media (max-width:560px){
  .incluyen ul{grid-template-columns:1fr}
@@ -453,9 +454,8 @@ body.imagen thead th{position:static}
 (function(){
   var b=document.body,P=new URLSearchParams(location.search);
   function giro(id){
-    var ok=false;
-    document.querySelectorAll('.giro').forEach(function(s){var m=s.dataset.giro===id;s.hidden=!m;ok=ok||m});
-    if(!ok)return false;
+    if(!document.querySelector('.giro[data-giro="'+id+'"]'))return false; // sin giro valido se queda el que ya se ve
+    document.querySelectorAll('.giro').forEach(function(s){s.hidden=s.dataset.giro!==id});
     document.querySelectorAll('.tabs button').forEach(function(t){t.setAttribute('aria-selected',t.dataset.giro===id?'true':'false')});
     return true;
   }
